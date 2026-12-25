@@ -1,0 +1,18 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /logs/access.log
+    fields:
+      log_source: nginx-filebeat
+    fields_under_root: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "nginx-filebeat-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.name: "nginx-filebeat"
+setup.template.pattern: "nginx-filebeat-*"
+
+logging.level: info
